@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oasis Gadgets – Phones | Memory Cards | Accessories | Zimbabwe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --gray-50:#f9fafb;
+  --gray-100:#f3f4f6;
+  --gray-200:#e5e7eb;
+  --gray-300:#d1d5db;
+  --gray-400:#9ca3af;
+  --gray-500:#6b7280;
+  --gray-700:#374151;
+  --gray-800:#1f2937;
+  --gray-900:#111827;
+  --brand:#00b894;
+  --brand-light:#00cba5;
+  --brand-pale:#e6f9f5;
+  --orange:#f39c00;
+  --red:#dc2626;
+  --font:'DM Sans',sans-serif;
+  --serif:'DM Serif Display',serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);color:var(--gray-900);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ── NAV ── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--gray-200);
+  transition:all 0.3s;
+}
+.nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.08)}
+.nav-inner{
+  max-width:1400px;margin:0 auto;
+  display:flex;align-items:center;
+  padding:0 40px;height:64px;gap:40px;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer}
+.nav-logo-icon{width:38px;height:38px;background:var(--brand);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.nav-logo-icon svg{width:22px;height:22px;fill:white}
+.nav-logo-text{font-size:18px;font-weight:700;letter-spacing:-0.5px;color:var(--black)}
+.nav-logo-text span{color:var(--brand)}
+.nav-logo-sub{font-size:10px;font-weight:500;color:var(--gray-400);letter-spacing:1px;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1}
+.nav-links a{
+  padding:8px 14px;font-size:14px;font-weight:500;
+  color:var(--gray-700);border-radius:8px;
+  transition:all 0.2s;white-space:nowrap;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--brand);background:var(--brand-pale)}
+.nav-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.nav-search-btn{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--gray-200);color:var(--gray-500);
+  transition:all 0.2s;
+}
+.nav-search-btn:hover{border-color:var(--brand);color:var(--brand)}
+.nav-cart-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:24px;
+  background:var(--black);color:var(--white);
+  font-size:14px;font-weight:600;transition:all 0.2s;
+}
+.nav-cart-btn:hover{background:var(--brand)}
+.cart-badge{
+  background:var(--orange);color:var(--black);
+  font-size:11px;font-weight:700;
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.nav-mobile-btn{
+  display:none;width:38px;height:38px;border-radius:8px;
+  border:1px solid var(--gray-200);
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px;
+  cursor:pointer;background:white;
+}
+.nav-mobile-btn span{display:block;width:18px;height:2px;background:var(--gray-700);border-radius:2px;transition:all 0.3s}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;padding-top:64px;
+  display:flex;align-items:center;
+  background:var(--gray-50);
+  position:relative;overflow:hidden;
+}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,#f0fdf9 0%,#e6f9f5 40%,#f9fafb 100%)}
+.hero-decoration{
+  position:absolute;right:-200px;top:-200px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,184,148,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:1;
+  max-width:1400px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:80px;
+  padding:80px 40px;width:100%;
+}
+.hero-content{animation:fadeUp 0.8s ease both}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--brand-pale);color:var(--brand);
+  padding:6px 16px;border-radius:24px;
+  font-size:13px;font-weight:600;margin-bottom:28px;
+  border:1px solid rgba(0,184,148,0.2);
+}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--brand-light);border-radius:50%}
+.hero-title{
+  font-family:var(--serif);
+  font-size:clamp(38px,5vw,62px);
+  line-height:1.1;letter-spacing:-1px;
+  color:var(--black);margin-bottom:20px;
+}
+.hero-title em{color:var(--brand);font-style:normal}
+.hero-subtitle{font-size:17px;color:var(--gray-500);line-height:1.7;max-width:460px;margin-bottom:40px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{
+  padding:14px 32px;background:var(--black);color:var(--white);
+  border-radius:12px;font-size:15px;font-weight:600;
+  transition:all 0.25s;display:inline-flex;align-items:center;gap:8px;
+  cursor:pointer;
+}
+.btn-primary:hover{background:var(--brand);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,184,148,0.3)}
+.btn-secondary{
+  padding:14px 32px;background:transparent;color:var(--black);
+  border-radius:12px;font-size:15px;font-weight:600;
+  border:1.5px solid var(--gray-300);
+  transition:all 0.25s;display:inline-flex;align-items:center;gap:8px;
+  cursor:pointer;
+}
+.btn-secondary:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:32px;margin-top:48px;padding-top:32px;border-top:1px solid var(--gray-200)}
+.hero-stat-num{font-size:28px;font-weight:700;color:var(--black);line-height:1}
+.hero-stat-label{font-size:13px;color:var(--gray-400);margin-top:4px}
+.hero-visual{position:relative;animation:fadeUp 0.8s 0.2s ease both}
+.hero-img-wrap{
+  position:relative;border-radius:24px;overflow:hidden;
+  aspect-ratio:1/1;background:white;
+  box-shadow:0 40px 100px rgba(0,0,0,0.12);
+}
+.hero-img-wrap img{width:100%;height:100%;object-fit:cover}
+.hero-floating-card{
+  position:absolute;bottom:16px;left:16px;
+  background:white;border-radius:16px;
+  padding:14px 18px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+  display:flex;align-items:center;gap:12px;
+  animation:float 3s ease-in-out infinite;z-index:2;
+}
+.hero-floating-card-icon{width:38px;height:38px;background:var(--brand-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-floating-card-title{font-size:13px;font-weight:700;color:var(--black)}
+.hero-floating-card-sub{font-size:11px;color:var(--gray-400)}
+.hero-floating-card2{
+  position:absolute;top:20px;right:16px;
+  background:var(--black);border-radius:16px;
+  padding:14px 18px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.25);
+  animation:float 3s 1.5s ease-in-out infinite;z-index:2;
+}
+.hero-floating-card2-price{font-size:20px;font-weight:700;color:var(--white)}
+.hero-floating-card2-label{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ── TICKER ── */
+.ticker-section{background:var(--black);overflow:hidden;padding:16px 0}
+.ticker-track{display:flex;gap:0;animation:ticker 25s linear infinite;width:max-content}
+.ticker-item{display:flex;align-items:center;gap:8px;padding:0 40px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);white-space:nowrap}
+.ticker-item::before{content:'';width:4px;height:4px;background:var(--brand-light);border-radius:50%}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTION ── */
+.section{padding:100px 40px;max-width:1400px;margin:0 auto}
+.section-tag{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brand);margin-bottom:16px}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);color:var(--black);line-height:1.15;letter-spacing:-0.5px;margin-bottom:16px}
+.section-sub{font-size:16px;color:var(--gray-500);max-width:520px;line-height:1.7}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;gap:24px}
+.see-all-btn{padding:10px 24px;border-radius:12px;border:1.5px solid var(--gray-300);font-size:14px;font-weight:600;color:var(--gray-700);transition:all 0.2s;white-space:nowrap;flex-shrink:0;cursor:pointer}
+.see-all-btn:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ── CATEGORY PILLS ── */
+.cat-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px}
+.cat-pill{padding:10px 22px;border-radius:24px;border:1.5px solid var(--gray-200);font-size:14px;font-weight:500;color:var(--gray-600);cursor:pointer;transition:all 0.2s;background:white}
+.cat-pill.active,.cat-pill:hover{background:var(--black);color:white;border-color:var(--black)}
+
+/* ── PRODUCT GRID ── */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.product-card{background:white;border-radius:20px;overflow:hidden;border:1.5px solid var(--gray-100);cursor:pointer;transition:all 0.3s;display:flex;flex-direction:column}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,0.1);border-color:var(--gray-200)}
+.product-card-img{aspect-ratio:1/1;background:var(--gray-50);overflow:hidden;position:relative}
+.product-card-img img{width:100%;height:100%;object-fit:contain;padding:24px;transition:transform 0.4s ease}
+.product-card:hover .product-card-img img{transform:scale(1.05)}
+.product-card-badge{position:absolute;top:12px;left:12px;background:var(--orange);color:var(--black);font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px}
+.product-card-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.product-card-cat{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.product-card-name{font-size:15px;font-weight:600;color:var(--black);line-height:1.4;margin-bottom:8px;flex:1}
+.product-card-stars{color:var(--orange);font-size:12px;margin-bottom:12px}
+.product-card-stars span{color:var(--gray-400);margin-left:4px;font-size:12px}
+.product-card-pricing{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.product-card-price{font-size:22px;font-weight:700;color:var(--black)}
+.product-card-old{font-size:14px;color:var(--gray-400);text-decoration:line-through}
+.product-card-actions{display:flex;gap:8px}
+.btn-add-cart{flex:1;padding:10px;background:var(--black);color:white;border-radius:10px;font-size:13px;font-weight:600;transition:all 0.2s;cursor:pointer}
+.btn-add-cart:hover{background:var(--brand)}
+.btn-wa-quick{width:40px;height:40px;background:#25d366;color:white;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s;cursor:pointer;border:none}
+.btn-wa-quick:hover{background:#1ab954}
+
+/* ── FEATURE BAND ── */
+.feature-band{background:var(--black);padding:80px 40px}
+.feature-band-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.feature-band-content .section-tag{color:var(--brand-light)}
+.feature-band-content .section-title{color:white}
+.feature-band-content .section-sub{color:rgba(255,255,255,0.5)}
+.feature-band-img{border-radius:20px;overflow:hidden}
+.feature-band-img img{width:100%;height:400px;object-fit:contain;background:#1a1a1a;padding:20px}
+.feature-specs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+.feature-spec-item{background:rgba(255,255,255,0.05);border-radius:12px;padding:16px}
+.feature-spec-label{font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:4px;letter-spacing:1px;text-transform:uppercase}
+.feature-spec-value{font-size:16px;font-weight:700;color:white}
+
+/* ── WHY US ── */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.why-card{padding:36px 28px;border-radius:20px;border:1.5px solid var(--gray-100);transition:all 0.3s}
+.why-card:hover{border-color:var(--brand-light);box-shadow:0 8px 32px rgba(0,184,148,0.08)}
+.why-icon{width:52px;height:52px;border-radius:14px;background:var(--brand-pale);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.why-icon svg{width:24px;height:24px;stroke:var(--brand);fill:none;stroke-width:2}
+.why-title{font-size:16px;font-weight:700;color:var(--black);margin-bottom:8px}
+.why-desc{font-size:14px;color:var(--gray-500);line-height:1.6}
+
+/* ── SHOWCASE STRIPS ── */
+.showcase-strip{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:24px;overflow:hidden;margin-bottom:24px}
+.showcase-strip.reverse{direction:rtl}
+.showcase-strip.reverse>*{direction:ltr}
+.showcase-img{overflow:hidden;aspect-ratio:16/10}
+.showcase-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.showcase-strip:hover .showcase-img img{transform:scale(1.04)}
+.showcase-content{padding:60px;background:var(--gray-50);display:flex;flex-direction:column;justify-content:center}
+.showcase-content .section-tag{margin-bottom:12px}
+.showcase-content h3{font-family:var(--serif);font-size:32px;color:var(--black);margin-bottom:16px;line-height:1.2}
+.showcase-content p{font-size:15px;color:var(--gray-500);line-height:1.7;margin-bottom:28px}
+
+/* ── TESTIMONIALS ── */
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testi-card{padding:32px;border-radius:20px;background:var(--gray-50);border:1.5px solid var(--gray-100)}
+.testi-stars{color:var(--orange);font-size:14px;margin-bottom:16px}
+.testi-text{font-size:15px;color:var(--gray-700);line-height:1.7;margin-bottom:20px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:40px;height:40px;border-radius:50%;background:var(--brand-pale);color:var(--brand);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.testi-name{font-size:14px;font-weight:700;color:var(--black)}
+.testi-loc{font-size:12px;color:var(--gray-400)}
+
+/* ── BRANDS ROW ── */
+.brands-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:32px;padding:40px 0;border-top:1px solid var(--gray-200);border-bottom:1px solid var(--gray-200)}
+.brand-item{font-size:20px;font-weight:800;color:var(--gray-300);letter-spacing:-0.5px;transition:color 0.2s;cursor:default}
+.brand-item:hover{color:var(--gray-700)}
+
+/* ── PROMO ── */
+.promo-section{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-light) 100%);padding:80px 40px;text-align:center}
+.promo-section h2{font-family:var(--serif);font-size:42px;color:white;margin-bottom:16px}
+.promo-section p{font-size:17px;color:rgba(255,255,255,0.85);max-width:540px;margin:0 auto 36px;line-height:1.7}
+.btn-white{display:inline-flex;align-items:center;gap:8px;padding:14px 36px;background:white;color:var(--brand);border-radius:12px;font-size:15px;font-weight:700;transition:all 0.25s;cursor:pointer}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,0,0,0.15)}
+
+/* ── FAQ ── */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--gray-200)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:24px 0;cursor:pointer;font-size:16px;font-weight:600;color:var(--black);gap:16px}
+.faq-q:hover{color:var(--brand)}
+.faq-icon{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--gray-300);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;font-size:18px;color:var(--gray-500)}
+.faq-item.open .faq-icon{background:var(--brand);border-color:var(--brand);color:white;transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.4s ease,padding 0.3s}
+.faq-a-inner{padding-bottom:20px;font-size:15px;color:var(--gray-500);line-height:1.7}
+.faq-item.open .faq-a{max-height:300px}
+
+/* ── SERVICES ── */
+.services-hero{padding:120px 40px 80px;background:var(--gray-50);text-align:center}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-card{padding:40px 32px;border-radius:20px;border:1.5px solid var(--gray-100);cursor:pointer;transition:all 0.3s}
+.service-card:hover{border-color:var(--brand-light);box-shadow:0 12px 40px rgba(0,184,148,0.1);transform:translateY(-4px)}
+.service-icon{width:60px;height:60px;border-radius:16px;background:var(--brand-pale);margin-bottom:24px;display:flex;align-items:center;justify-content:center}
+.service-icon svg{width:28px;height:28px;stroke:var(--brand);fill:none;stroke-width:2}
+.service-title{font-size:18px;font-weight:700;color:var(--black);margin-bottom:10px}
+.service-desc{font-size:14px;color:var(--gray-500);line-height:1.6;margin-bottom:20px}
+.service-link{font-size:14px;font-weight:600;color:var(--brand);display:flex;align-items:center;gap:6px}
+
+/* ── ABOUT ── */
+.about-hero{padding:120px 40px 0;background:var(--black);text-align:center}
+.about-hero-title{font-family:var(--serif);font-size:clamp(36px,5vw,64px);color:white;margin:0 auto 24px;max-width:800px;line-height:1.1}
+.about-hero-sub{font-size:18px;color:rgba(255,255,255,0.5);max-width:560px;margin:0 auto 60px;line-height:1.7}
+.about-hero-img{border-radius:24px 24px 0 0;overflow:hidden;max-width:900px;margin:0 auto}
+.about-hero-img img{width:100%;height:460px;object-fit:cover}
+.about-values{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.about-value{padding:40px;border-radius:20px;background:var(--gray-50);border:1.5px solid var(--gray-100)}
+.about-value-num{font-family:var(--serif);font-size:52px;color:var(--gray-200);margin-bottom:16px;line-height:1}
+.about-value-title{font-size:18px;font-weight:700;color:var(--black);margin-bottom:10px}
+.about-value-desc{font-size:14px;color:var(--gray-500);line-height:1.7}
+
+/* ── CONTACT ── */
+.contact-hero{padding:120px 40px 80px;background:var(--gray-50);text-align:center}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start}
+.contact-info-card{background:var(--black);border-radius:24px;padding:40px;color:white}
+.contact-info-card h3{font-family:var(--serif);font-size:28px;margin-bottom:8px}
+.contact-info-card p{font-size:14px;color:rgba(255,255,255,0.5);margin-bottom:36px}
+.contact-item{display:flex;gap:16px;margin-bottom:28px}
+.contact-item-icon{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-item-icon svg{width:20px;height:20px;stroke:var(--brand-light);fill:none;stroke-width:2}
+.contact-item-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:4px}
+.contact-item-val{font-size:15px;font-weight:600;color:white}
+.contact-item-val a{color:rgba(255,255,255,0.7);font-size:13px}
+.contact-form-wrap{background:white;border-radius:24px;padding:40px;border:1.5px solid var(--gray-100)}
+.contact-form-wrap h3{font-size:22px;font-weight:700;color:var(--black);margin-bottom:8px}
+.contact-form-wrap p{font-size:14px;color:var(--gray-400);margin-bottom:28px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:6px}
+.form-input{width:100%;padding:12px 16px;border-radius:10px;border:1.5px solid var(--gray-200);font-size:14px;font-family:var(--font);outline:none;transition:border-color 0.2s}
+.form-input:focus{border-color:var(--brand)}
+textarea.form-input{resize:vertical;min-height:120px}
+.btn-submit{width:100%;padding:14px;background:var(--black);color:white;border-radius:12px;font-size:15px;font-weight:700;transition:all 0.2s;cursor:pointer}
+.btn-submit:hover{background:var(--brand)}
+.map-embed{margin-top:40px;border-radius:20px;overflow:hidden;height:300px;background:var(--gray-100);display:flex;align-items:center;justify-content:center;border:1.5px solid var(--gray-200)}
+.map-placeholder{text-align:center;color:var(--gray-400)}
+.map-placeholder svg{width:48px;height:48px;stroke:var(--gray-300);fill:none;margin:0 auto 12px}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:white;border-radius:28px;max-width:880px;width:100%;max-height:90vh;overflow-y:auto;animation:modalIn 0.35s cubic-bezier(.34,1.56,.64,1) both;position:relative}
+@keyframes modalIn{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--gray-100);color:var(--gray-600);font-size:20px;display:flex;align-items:center;justify-content:center;z-index:10;transition:all 0.2s;cursor:pointer}
+.modal-close:hover{background:var(--gray-200);color:var(--black)}
+.modal-inner{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:500px}
+.modal-img-side{background:var(--gray-50);border-radius:28px 0 0 28px;display:flex;align-items:center;justify-content:center;padding:40px}
+.modal-img-side img{width:100%;max-height:340px;object-fit:contain}
+.modal-content-side{padding:44px 40px;display:flex;flex-direction:column}
+.modal-cat{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--brand);margin-bottom:12px}
+.modal-name{font-family:var(--serif);font-size:28px;color:var(--black);margin-bottom:8px;line-height:1.2}
+.modal-stars{color:var(--orange);font-size:13px;margin-bottom:4px}
+.modal-reviews-count{font-size:12px;color:var(--gray-400);margin-bottom:20px}
+.modal-price-row{margin-bottom:20px}
+.modal-price-old{font-size:14px;color:var(--gray-400);text-decoration:line-through;margin-bottom:4px}
+.modal-price{font-size:36px;font-weight:800;color:var(--black)}
+.modal-price sup{font-size:18px}
+.modal-desc{font-size:14px;color:var(--gray-500);line-height:1.7;margin-bottom:20px}
+.modal-specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:28px}
+.modal-spec-item{background:var(--gray-50);border-radius:10px;padding:10px 14px}
+.modal-spec-label{font-size:11px;color:var(--gray-400);margin-bottom:2px}
+.modal-spec-value{font-size:13px;font-weight:700;color:var(--black)}
+.modal-actions{display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.btn-modal-cart{padding:14px;background:var(--black);color:white;border-radius:12px;font-size:15px;font-weight:700;transition:all 0.2s;text-align:center;cursor:pointer}
+.btn-modal-cart:hover{background:var(--brand)}
+.btn-modal-wa{padding:14px;background:#25d366;color:white;border-radius:12px;font-size:15px;font-weight:700;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none}
+.btn-modal-wa:hover{background:#1ab954}
+
+/* ── CART ── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1500;display:none}
+.cart-overlay.open{display:block}
+.cart-drawer{position:fixed;top:0;right:-520px;width:100%;max-width:500px;height:100%;background:white;z-index:1501;transition:right 0.4s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.cart-drawer-header{padding:24px 28px;border-bottom:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+.cart-drawer-title{font-size:20px;font-weight:700;color:var(--black)}
+.cart-close-btn{width:36px;height:36px;border-radius:50%;background:var(--gray-100);color:var(--gray-600);font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;cursor:pointer}
+.cart-close-btn:hover{background:var(--gray-200)}
+.cart-body{flex:1;overflow-y:auto;padding:20px 28px}
+.cart-empty{text-align:center;padding:60px 0;color:var(--gray-400)}
+.cart-empty svg{width:60px;height:60px;stroke:var(--gray-200);fill:none;margin:0 auto 16px}
+.cart-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--gray-100)}
+.cart-item-img{width:72px;height:72px;border-radius:12px;background:var(--gray-50);overflow:hidden;flex-shrink:0}
+.cart-item-img img{width:100%;height:100%;object-fit:contain;padding:8px}
+.cart-item-name{font-size:14px;font-weight:600;color:var(--black);margin-bottom:4px;line-height:1.3}
+.cart-item-price{font-size:16px;font-weight:800;color:var(--black);margin-bottom:8px}
+.cart-item-qty{display:flex;align-items:center;gap:10px}
+.qty-btn{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--gray-200);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all 0.2s;cursor:pointer;background:none}
+.qty-btn:hover{border-color:var(--brand);color:var(--brand)}
+.qty-val{font-size:15px;font-weight:700;min-width:28px;text-align:center}
+.remove-btn{font-size:12px;font-weight:600;color:var(--red);margin-left:8px;padding:0;background:none;border:none;cursor:pointer}
+.cart-footer{padding:20px 28px;border-top:2px solid var(--gray-100)}
+.cart-total-row{display:flex;justify-content:space-between;font-size:18px;font-weight:800;color:var(--black);margin-bottom:16px}
+.btn-order-wa{width:100%;padding:16px;background:#25d366;color:white;border-radius:14px;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.2s;margin-bottom:10px;cursor:pointer;border:none}
+.btn-order-wa:hover{background:#1ab954}
+.btn-continue-shop{width:100%;padding:12px;background:var(--gray-50);color:var(--gray-700);border-radius:14px;font-size:14px;font-weight:600;border:1.5px solid var(--gray-200);transition:all 0.2s;cursor:pointer}
+.btn-continue-shop:hover{background:var(--gray-100)}
+
+/* ── SEARCH ── */
+.search-overlay{position:fixed;inset:0;background:rgba(255,255,255,0.97);z-index:2000;display:none;flex-direction:column;padding:80px 40px 40px;backdrop-filter:blur(4px)}
+.search-overlay.open{display:flex}
+.search-inner{max-width:700px;margin:0 auto;width:100%}
+.search-input-wrap{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--black);padding-bottom:16px;margin-bottom:40px}
+.search-input-wrap svg{width:24px;height:24px;stroke:var(--gray-400);fill:none;flex-shrink:0}
+.search-input-field{flex:1;font-size:24px;font-weight:600;border:none;outline:none;background:none;color:var(--black);font-family:var(--font)}
+.search-input-field::placeholder{color:var(--gray-300)}
+.search-close{font-size:14px;font-weight:600;color:var(--gray-400);cursor:pointer;white-space:nowrap}
+.search-results{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.search-result-item{display:flex;gap:12px;padding:14px;border-radius:14px;cursor:pointer;transition:background 0.2s;border:1.5px solid transparent}
+.search-result-item:hover{background:var(--gray-50);border-color:var(--gray-200)}
+.search-result-img{width:56px;height:56px;border-radius:10px;background:var(--gray-100);overflow:hidden;flex-shrink:0}
+.search-result-img img{width:100%;height:100%;object-fit:contain;padding:6px}
+.search-result-name{font-size:13px;font-weight:700;color:var(--black)}
+.search-result-cat{font-size:11px;color:var(--gray-400);margin-top:2px}
+.search-result-price{font-size:15px;font-weight:800;color:var(--brand);margin-top:4px}
+.search-no-results{font-size:16px;color:var(--gray-400);text-align:center;padding:40px}
+
+/* ── MOBILE MENU ── */
+.mobile-menu{position:fixed;inset:0;background:white;z-index:1800;display:none;flex-direction:column;padding:80px 28px 28px;overflow-y:auto}
+.mobile-menu.open{display:flex}
+.mobile-menu-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--gray-100);font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none}
+.mobile-nav-link{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--gray-100);font-size:18px;font-weight:600;color:var(--black);cursor:pointer}
+.mobile-nav-link:hover{color:var(--brand)}
+
+/* ── FOOTER ── */
+.footer{background:var(--black);padding:80px 40px 40px}
+.footer-inner{max-width:1400px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:40px}
+.footer-logo-text{font-size:24px;font-weight:700;color:white;letter-spacing:-0.5px;margin-bottom:12px}
+.footer-logo-text span{color:var(--brand-light)}
+.footer-brand-desc{font-size:14px;color:rgba(255,255,255,0.35);line-height:1.7;max-width:280px;margin-bottom:24px}
+.footer-social{display:flex;gap:10px}
+.footer-social-btn{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;transition:all 0.2s;text-decoration:none}
+.footer-social-btn:hover{background:var(--brand);color:white}
+.footer-col-title{font-size:13px;font-weight:700;color:white;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:20px}
+.footer-col a,.footer-col span{display:block;font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:10px;cursor:pointer;transition:color 0.2s}
+.footer-col a:hover,.footer-col span:hover{color:white}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-copyright{font-size:13px;color:rgba(255,255,255,0.25)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal span{font-size:13px;color:rgba(255,255,255,0.25);cursor:pointer;transition:color 0.2s}
+.footer-legal span:hover{color:rgba(255,255,255,0.6)}
+
+/* ── WA FLOAT ── */
+.wa-float{position:fixed;bottom:32px;right:32px;z-index:900}
+.wa-float a{display:flex;align-items:center;gap:10px;background:#25d366;color:white;border-radius:50px;padding:14px 22px;font-size:14px;font-weight:700;box-shadow:0 8px 32px rgba(37,211,102,0.4);transition:all 0.25s}
+.wa-float a:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(37,211,102,0.5)}
+.wa-float svg{width:22px;height:22px;fill:white}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--black);color:white;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600;z-index:3000;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){.products-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-inner{grid-template-columns:1fr;gap:40px;padding:60px 24px}
+  .hero-visual{display:none}
+  .feature-band-inner{grid-template-columns:1fr}
+  .showcase-strip{grid-template-columns:1fr}
+  .showcase-img{display:none}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .testimonials-grid{grid-template-columns:1fr 1fr}
+  .modal-inner{grid-template-columns:1fr}
+  .modal-img-side{border-radius:28px 28px 0 0;padding:24px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .nav-links,.nav-search-btn{display:none}
+  .nav-mobile-btn{display:flex}
+  .nav-inner{padding:0 20px;gap:12px}
+  .about-values{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .products-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .section{padding:48px 16px}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .testimonials-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  .about-values{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .hero-title{font-size:26px}
+  .hero-subtitle{font-size:14px}
+  .section-title{font-size:22px}
+  .feature-band{padding:48px 16px}
+  .promo-section{padding:48px 16px}
+  .promo-section h2{font-size:26px}
+  .cart-drawer{max-width:100%}
+  .section-header{flex-direction:column;align-items:flex-start;margin-bottom:28px;gap:12px}
+  .showcase-content{padding:32px 24px}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- ── NAV ── -->
+<header class="nav" id="mainNav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">
+      <div class="nav-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <div>
+        <div class="nav-logo-text">Oasis<span>Gadgets</span></div>
+        <div class="nav-logo-sub">Marvel Telecommunications</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#" onclick="showPage('home',event)" id="nav-home" class="active">Home</a>
+      <a href="#" onclick="showPage('shop',event)" id="nav-shop">Shop</a>
+      <a href="#" onclick="showPage('services',event)" id="nav-services">Services</a>
+      <a href="#" onclick="showPage('about',event)" id="nav-about">About</a>
+      <a href="#" onclick="showPage('contact',event)" id="nav-contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="nav-search-btn" onclick="openSearch()" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="nav-cart-btn" onclick="openCart()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        Cart
+        <div class="cart-badge" id="cartBadge">0</div>
+      </button>
+      <button class="nav-mobile-btn" onclick="openMobileMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── MOBILE MENU ── -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+  <div class="mobile-nav-link" onclick="showPage('home');closeMobileMenu()">Home <span>→</span></div>
+  <div class="mobile-nav-link" onclick="showPage('shop');closeMobileMenu()">Shop <span>→</span></div>
+  <div class="mobile-nav-link" onclick="showPage('services');closeMobileMenu()">Services <span>→</span></div>
+  <div class="mobile-nav-link" onclick="showPage('about');closeMobileMenu()">About <span>→</span></div>
+  <div class="mobile-nav-link" onclick="showPage('contact');closeMobileMenu()">Contact <span>→</span></div>
+  <div style="margin-top:32px">
+    <a href="https://wa.me/263000000000" target="_blank" style="display:flex;align-items:center;gap:10px;padding:16px;background:#25d366;color:white;border-radius:14px;font-size:16px;font-weight:700">
+      <svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.539 4.065 1.481 5.782L.057 23.5l5.859-1.537A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.91 0-3.697-.513-5.232-1.403l-.374-.222-3.878 1.017 1.034-3.784-.243-.389A9.954 9.954 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      WhatsApp Us
+    </a>
+  </div>
+</div>
+
+<!-- ════════════════ PAGE: HOME ════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-decoration"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">Zimbabwe's Gadget Destination</div>
+        <h1 class="hero-title">
+          Quality Phones.<br><em>Honest Prices.</em><br>Fast Delivery.
+        </h1>
+        <p class="hero-subtitle">
+          iPhone, Samsung, Huawei, Itel — plus memory cards and accessories. Your one-stop gadget shop in Zimbabwe.
+        </p>
+        <div class="hero-ctas">
+          <button class="btn-primary" onclick="showPage('shop')">
+            Shop Now
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <button class="btn-secondary" onclick="showPage('contact')">Get a Quote</button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Products</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">2,000+</div>
+            <div class="hero-stat-label">Happy Customers</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">24/7</div>
+            <div class="hero-stat-label">WhatsApp Support</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700&q=85" alt="Phones">
+          <div class="hero-floating-card">
+            <div class="hero-floating-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="hero-floating-card-title">Quality Guaranteed</div>
+              <div class="hero-floating-card-sub">Wholesale & Retail</div>
+            </div>
+          </div>
+          <div class="hero-floating-card2">
+            <div class="hero-floating-card2-label">iPhones from</div>
+            <div class="hero-floating-card2-price">US$265</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-section">
+    <div class="ticker-track">
+      <div class="ticker-item">iPhone X 256GB – $265</div>
+      <div class="ticker-item">iPhone 11 128GB – $355</div>
+      <div class="ticker-item">iPhone XR 128GB – $285</div>
+      <div class="ticker-item">Samsung F14 128GB – $135</div>
+      <div class="ticker-item">Samsung A15 128GB – $115</div>
+      <div class="ticker-item">Itel A70 128GB – $90</div>
+      <div class="ticker-item">Huawei Wholesale Deals</div>
+      <div class="ticker-item">Memory Cards – from $2</div>
+      <div class="ticker-item">Nationwide Delivery</div>
+      <div class="ticker-item">WhatsApp 24/7</div>
+      <div class="ticker-item">iPhone X 256GB – $265</div>
+      <div class="ticker-item">iPhone 11 128GB – $355</div>
+      <div class="ticker-item">iPhone XR 128GB – $285</div>
+      <div class="ticker-item">Samsung F14 128GB – $135</div>
+      <div class="ticker-item">Samsung A15 128GB – $115</div>
+      <div class="ticker-item">Itel A70 128GB – $90</div>
+      <div class="ticker-item">Huawei Wholesale Deals</div>
+      <div class="ticker-item">Memory Cards – from $2</div>
+      <div class="ticker-item">Nationwide Delivery</div>
+      <div class="ticker-item">WhatsApp 24/7</div>
+    </div>
+  </div>
+
+  <!-- FEATURED PRODUCTS -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Featured</div>
+        <h2 class="section-title">Top-Selling Gadgets</h2>
+      </div>
+      <button class="see-all-btn" onclick="showPage('shop')">See All Products →</button>
+    </div>
+    <div class="cat-pills" id="homePills">
+      <div class="cat-pill active" onclick="filterHome('all',this)">All</div>
+      <div class="cat-pill" onclick="filterHome('iPhones',this)">iPhones</div>
+      <div class="cat-pill" onclick="filterHome('Samsung',this)">Samsung</div>
+      <div class="cat-pill" onclick="filterHome('Huawei',this)">Huawei</div>
+      <div class="cat-pill" onclick="filterHome('Itel',this)">Itel</div>
+      <div class="cat-pill" onclick="filterHome('Memory Cards',this)">Memory Cards</div>
+    </div>
+    <div class="products-grid" id="homeProductGrid"></div>
+  </div>
+
+  <!-- FEATURE BAND -->
+  <div class="feature-band">
+    <div class="feature-band-inner">
+      <div class="feature-band-content">
+        <div class="section-tag">Best Seller</div>
+        <h2 class="section-title">iPhone 11 – 128GB</h2>
+        <p class="section-sub">One of our top sellers. Quality refurbished iPhone 11 with 128GB storage at a price that can't be beaten in Zimbabwe.</p>
+        <div class="feature-specs">
+          <div class="feature-spec-item"><div class="feature-spec-label">Storage</div><div class="feature-spec-value">128 GB</div></div>
+          <div class="feature-spec-item"><div class="feature-spec-label">Condition</div><div class="feature-spec-value">Refurbished</div></div>
+          <div class="feature-spec-item"><div class="feature-spec-label">Camera</div><div class="feature-spec-value">Dual 12MP</div></div>
+          <div class="feature-spec-item"><div class="feature-spec-label">Network</div><div class="feature-spec-value">Unlocked</div></div>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:28px">
+          <div style="font-size:42px;font-weight:800;color:white">US$355</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn-white" onclick="openProductById(2)">View Details →</button>
+          <button onclick="addToCart(2)" style="padding:14px 32px;border:1.5px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);border-radius:12px;font-size:15px;font-weight:600;background:none;cursor:pointer;transition:all 0.2s" onmouseover="this.style.borderColor='white';this.style.color='white'" onmouseout="this.style.borderColor='rgba(255,255,255,0.2)';this.style.color='rgba(255,255,255,0.7)'">Add to Cart</button>
+        </div>
+      </div>
+      <div class="feature-band-img">
+        <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=700&q=85" alt="iPhone 11">
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOWCASE STRIPS -->
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Explore</div>
+        <h2 class="section-title">More Than Just Phones</h2>
+      </div>
+    </div>
+    <div class="showcase-strip" onclick="filterShopAndGo('Huawei')" style="cursor:pointer;margin-bottom:24px">
+      <div class="showcase-img"><img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?w=800&q=80" alt="Huawei phones"></div>
+      <div class="showcase-content">
+        <div class="section-tag">Wholesale Deals</div>
+        <h3>Huawei Refurbished Phones</h3>
+        <p>Wholesale-priced Huawei refurbished handsets available in bulk or single units. Great value for resellers and individuals.</p>
+        <button class="btn-primary" onclick="event.stopPropagation();filterShopAndGo('Huawei')">Shop Huawei →</button>
+      </div>
+    </div>
+    <div class="showcase-strip reverse" onclick="filterShopAndGo('Memory Cards')" style="cursor:pointer">
+      <div class="showcase-img"><img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=800&q=80" alt="Memory cards"></div>
+      <div class="showcase-content" style="background:var(--brand-pale)">
+        <div class="section-tag">Accessories</div>
+        <h3>Memory Cards – Wholesale Priced</h3>
+        <p>2GB to 32GB memory cards at unbeatable wholesale prices. Perfect for individuals and bulk buyers alike.</p>
+        <button class="btn-primary" onclick="event.stopPropagation();filterShopAndGo('Memory Cards')">Shop Memory Cards →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY US -->
+  <div style="background:var(--gray-50);padding:20px 0">
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Why Us</div>
+          <h2 class="section-title">The Oasis Gadgets Difference</h2>
+        </div>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg></div>
+          <div class="why-title">Quality Products</div>
+          <div class="why-desc">Every phone is tested and verified before sale. What you see is what you get — no surprises.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+          <div class="why-title">Open 24 Hours</div>
+          <div class="why-desc">We're always available. Message us on WhatsApp any time and get a response fast.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>
+          <div class="why-title">Wholesale & Retail</div>
+          <div class="why-desc">Whether you're buying one phone or fifty, we have competitive pricing for every buyer.</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
+          <div class="why-title">Trusted by Resellers</div>
+          <div class="why-desc">Many resellers across Zimbabwe rely on Oasis Gadgets for consistent stock and fair pricing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANDS ROW -->
+  <div class="section" style="padding-top:60px;padding-bottom:60px">
+    <div class="section-tag" style="text-align:center;margin-bottom:40px">Brands We Carry</div>
+    <div class="brands-row">
+      <div class="brand-item">iPhone</div>
+      <div class="brand-item">Samsung</div>
+      <div class="brand-item">Huawei</div>
+      <div class="brand-item">Itel</div>
+      <div class="brand-item">Tecno</div>
+      <div class="brand-item">Infinix</div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div style="background:var(--gray-50);padding:20px 0">
+    <div class="section">
+      <div class="section-header">
+        <div>
+          <div class="section-tag">Reviews</div>
+          <h2 class="section-title">What Customers Say</h2>
+        </div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Got my iPhone XR from Oasis Gadgets and it's in perfect condition. Great price and super fast delivery. Highly recommend to anyone in Zim!"</div>
+          <div class="testi-author">
+            <div class="testi-avatar">TM</div>
+            <div><div class="testi-name">Tawanda M.</div><div class="testi-loc">Harare, Zimbabwe</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Bought Samsung phones in bulk for my shop. The wholesale prices are unbeatable and the quality is top notch. Will definitely be back!"</div>
+          <div class="testi-author">
+            <div class="testi-avatar">CN</div>
+            <div><div class="testi-name">Chipo N.</div><div class="testi-loc">Bulawayo, Zimbabwe</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <div class="testi-text">"Memory cards at $2 for 2GB — can't beat that. Always my go-to for accessories and phones. Oasis Gadgets never disappoints."</div>
+          <div class="testi-author">
+            <div class="testi-avatar">FM</div>
+            <div><div class="testi-name">Farai M.</div><div class="testi-loc">Gweru, Zimbabwe</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROMO CTA -->
+  <div class="promo-section">
+    <div class="section-tag" style="color:rgba(255,255,255,0.7);margin-bottom:20px">Deals</div>
+    <h2>Wholesale & Retail Phones In Stock</h2>
+    <p>Browse our full range of iPhones, Samsung, Huawei, Itel, and memory cards at the best prices in Zimbabwe.</p>
+    <button class="btn-white" onclick="showPage('shop')">Browse All Products →</button>
+  </div>
+
+</div><!-- /page-home -->
+
+
+<!-- ════════════════ PAGE: SHOP ════════════════ -->
+<div class="page" id="page-shop">
+  <div style="padding-top:100px;background:var(--gray-50);padding-bottom:60px;padding-left:40px;padding-right:40px">
+    <div style="max-width:1400px;margin:0 auto">
+      <div class="section-tag">All Products</div>
+      <h1 class="section-title">Oasis Gadgets Store</h1>
+      <p class="section-sub">iPhones, Samsung, Huawei, Itel, memory cards and more — wholesale & retail prices.</p>
+    </div>
+  </div>
+  <div class="section" style="padding-top:60px">
+    <div class="cat-pills" id="shopPills">
+      <div class="cat-pill active" onclick="filterShop('all',this)">All Products</div>
+      <div class="cat-pill" onclick="filterShop('iPhones',this)">iPhones</div>
+      <div class="cat-pill" onclick="filterShop('Samsung',this)">Samsung</div>
+      <div class="cat-pill" onclick="filterShop('Huawei',this)">Huawei</div>
+      <div class="cat-pill" onclick="filterShop('Itel',this)">Itel</div>
+      <div class="cat-pill" onclick="filterShop('Memory Cards',this)">Memory Cards</div>
+    </div>
+    <div class="products-grid" id="shopProductGrid"></div>
+  </div>
+</div>
+
+
+<!-- ════════════════ PAGE: SERVICES ════════════════ -->
+<div class="page" id="page-services">
+  <div class="services-hero">
+    <div style="max-width:680px;margin:0 auto">
+      <div class="section-tag">What We Do</div>
+      <h1 class="section-title">Services That Work For You</h1>
+      <p class="section-sub" style="max-width:100%;margin:0 auto">From phone sales to wholesale deals and accessories, we've got everything you need.</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="services-grid">
+      <div class="service-card" onclick="openWA('I am interested in buying phones in bulk / wholesale.')">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+        <div class="service-title">Wholesale Phone Supply</div>
+        <div class="service-desc">We supply phones in bulk to resellers across Zimbabwe. Competitive wholesale pricing on iPhones, Samsung, Huawei, and Itel.</div>
+        <div class="service-link">Get Wholesale Prices <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="service-card" onclick="openWA('I need help with memory cards and accessories.')">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></div>
+        <div class="service-title">Memory Cards & Accessories</div>
+        <div class="service-desc">2GB to 32GB memory cards at wholesale prices. Also chargers, cases, earphones and more accessories for all phone brands.</div>
+        <div class="service-link">Shop Accessories <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="service-card" onclick="openWA('I need phone delivery to my area in Zimbabwe.')">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="service-title">Nationwide Delivery</div>
+        <div class="service-desc">We deliver phones and accessories anywhere in Zimbabwe. Fast, reliable and affordable delivery for both retail and wholesale orders.</div>
+        <div class="service-link">Ask About Delivery <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="service-card" onclick="openWA('I need a custom phone order or sourcing.')">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg></div>
+        <div class="service-title">Custom Orders & Sourcing</div>
+        <div class="service-desc">Can't find what you're looking for? We can source specific phone models and accessories. Just tell us what you need.</div>
+        <div class="service-link">Place Custom Order <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="service-card" onclick="openWA('I need a price check on a specific phone.')">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg></div>
+        <div class="service-title">Price Check & Quotes</div>
+        <div class="service-desc">Not sure about pricing? WhatsApp us your requirements and we'll send you a detailed quote within minutes.</div>
+        <div class="service-link">Get a Quote <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="service-card" onclick="openWA('I have a question about phone trade-in.')">
+        <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20.618 5.984A11.955 11.955 0 0012 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+        <div class="service-title">Trade-In & Upgrades</div>
+        <div class="service-desc">Looking to upgrade? Trade in your old phone toward a newer model. We offer fair trade-in values on all major brands.</div>
+        <div class="service-link">Get Trade-In Value <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="promo-section" style="background:var(--black)">
+    <div class="section-tag" style="color:var(--brand-light);margin-bottom:20px">Get in Touch</div>
+    <h2 style="font-family:var(--serif);font-size:42px;color:white;margin-bottom:16px">Need Help Today?</h2>
+    <p style="color:rgba(255,255,255,0.5);font-size:17px;max-width:480px;margin:0 auto 36px;line-height:1.7">Message us on WhatsApp and we'll get back to you within minutes. Open 24 hours.</p>
+    <a href="https://wa.me/263000000000" target="_blank" class="btn-white">Chat on WhatsApp →</a>
+  </div>
+
+  <div class="section">
+    <div style="text-align:center;margin-bottom:60px">
+      <div class="section-tag" style="text-align:center">FAQ</div>
+      <h2 class="section-title" style="text-align:center">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you sell phones at wholesale prices? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes! We offer wholesale pricing for bulk buyers and resellers. The more you buy, the better the price. WhatsApp us with your requirements and we'll give you a custom wholesale quote.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Are the Huawei phones refurbished? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes, our Huawei phones are quality refurbished handsets sold at wholesale prices. They are tested and functional. We disclose the condition clearly for every listing.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you deliver outside Harare? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Yes! We deliver nationwide across Zimbabwe — Harare, Bulawayo, Mutare, Gweru and beyond. Contact us on WhatsApp to confirm delivery charges for your area.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What payment methods do you accept? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">We accept EcoCash, ZiG, USD cash, and bank transfer. Message us to confirm the best payment method for your order.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What memory card sizes do you carry? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">We carry 2GB at $2, 4GB at $2.50, 8GB at $3, 16GB at $3.50, and 32GB at $4. Great wholesale prices for resellers too.</div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-services -->
+
+
+<!-- ════════════════ PAGE: ABOUT ════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="section-tag" style="color:var(--brand-light);margin-bottom:16px">Our Story</div>
+    <h1 class="about-hero-title">Built for Zimbabwe.<br>Built on Trust.</h1>
+    <p class="about-hero-sub">Oasis Gadgets, part of Marvel Telecommunications, was built to give every Zimbabwean access to quality phones and gadgets at honest prices.</p>
+    <div class="about-hero-img">
+      <img src="https://images.unsplash.com/photo-1556155092-490a1ba16284?w=1000&q=85" alt="Oasis Gadgets">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">Our Values</div>
+        <h2 class="section-title">What Drives Us</h2>
+      </div>
+    </div>
+    <div class="about-values">
+      <div class="about-value">
+        <div class="about-value-num">01</div>
+        <div class="about-value-title">Quality First</div>
+        <div class="about-value-desc">Every phone we sell is tested and verified. We stand behind every product we list — no compromises on quality.</div>
+      </div>
+      <div class="about-value">
+        <div class="about-value-num">02</div>
+        <div class="about-value-title">Fair Pricing</div>
+        <div class="about-value-desc">Wholesale and retail prices that are honest and transparent. No hidden charges, no bait-and-switch. Just fair deals.</div>
+      </div>
+      <div class="about-value">
+        <div class="about-value-num">03</div>
+        <div class="about-value-title">Always Available</div>
+        <div class="about-value-desc">Open 24 hours every day on WhatsApp. We're here when you need us — even on weekends and holidays.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="promo-section">
+    <h2>Ready to Get Your Gadget?</h2>
+    <p>Browse our full catalogue or WhatsApp us directly — we'll help you find the perfect phone at the right price.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-white" onclick="showPage('shop')">Shop Now →</button>
+      <a href="https://wa.me/263000000000" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:14px 36px;background:rgba(255,255,255,0.15);color:white;border-radius:12px;font-size:15px;font-weight:700;border:1.5px solid rgba(255,255,255,0.3);transition:all 0.2s">WhatsApp Us</a>
+    </div>
+  </div>
+</div><!-- /page-about -->
+
+
+<!-- ════════════════ PAGE: CONTACT ════════════════ -->
+<div class="page" id="page-contact">
+  <div class="contact-hero">
+    <div class="section-tag">Get in Touch</div>
+    <h1 class="section-title">We'd Love to Hear From You</h1>
+    <p class="section-sub" style="max-width:520px;margin:0 auto">Have a question, need a price check, or want to place an order? Reach out on WhatsApp or fill in the form below.</p>
+  </div>
+  <div class="section" style="padding-top:60px">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-card">
+          <h3>Contact Information</h3>
+          <p>Reach us any way you prefer. We respond fast.</p>
+          <div class="contact-item">
+            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></div>
+            <div>
+              <div class="contact-item-label">WhatsApp / Call</div>
+              <div class="contact-item-val">
+                <a href="https://wa.me/263000000000">mchikarakati@gmail.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val" style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.7)">mchikarakati@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+            <div>
+              <div class="contact-item-label">Hours</div>
+              <div class="contact-item-val" style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.7)">Open 24 Hours<br>WhatsApp: Always Available</div>
+            </div>
+          </div>
+        </div>
+        <div class="map-embed">
+          <div class="map-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke-width="1.5"/></svg>
+            <div style="font-size:14px;font-weight:600;color:var(--gray-500)">Oasis Gadgets</div>
+            <div style="font-size:12px;margin-top:4px">Marvel Telecommunications, Zimbabwe</div>
+            <a href="https://wa.me/263000000000" target="_blank" style="display:inline-block;margin-top:12px;padding:8px 20px;background:var(--brand);color:white;border-radius:8px;font-size:13px;font-weight:600">Chat on WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3>Send a Message</h3>
+        <p>We typically respond within minutes on WhatsApp.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input class="form-input" id="ct-name" type="text" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" id="ct-email" type="email" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone / WhatsApp</label>
+          <input class="form-input" id="ct-phone" type="tel" placeholder="+263 7X XXX XXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <input class="form-input" id="ct-subject" type="text" placeholder="Product inquiry, price check, wholesale, etc.">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-input" id="ct-message" placeholder="Tell us what you need..."></textarea>
+        </div>
+        <button class="btn-submit" onclick="sendContactForm()">Send via WhatsApp →</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-contact -->
+
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-text">Oasis<span>Gadgets</span></div>
+        <div class="footer-brand-desc">Zimbabwe's trusted gadget dealer. iPhones, Samsung, Huawei, Itel, memory cards and accessories at honest prices — wholesale & retail.</div>
+        <div class="footer-social">
+          <a class="footer-social-btn" href="https://wa.me/263000000000" target="_blank">W</a>
+          <a class="footer-social-btn" href="mailto:mchikarakati@gmail.com">@</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Shop</div>
+        <span onclick="filterShopAndGo('iPhones')">iPhones</span>
+        <span onclick="filterShopAndGo('Samsung')">Samsung</span>
+        <span onclick="filterShopAndGo('Huawei')">Huawei</span>
+        <span onclick="filterShopAndGo('Itel')">Itel</span>
+        <span onclick="filterShopAndGo('Memory Cards')">Memory Cards</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <span onclick="showPage('services')">Wholesale Supply</span>
+        <span onclick="showPage('services')">Accessories</span>
+        <span onclick="showPage('services')">Nationwide Delivery</span>
+        <span onclick="showPage('services')">Custom Orders</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Company</div>
+        <span onclick="showPage('about')">About Us</span>
+        <span onclick="showPage('contact')">Contact</span>
+        <span onclick="openWA('What are your delivery charges?')">Delivery Info</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <a href="mailto:mchikarakati@gmail.com">mchikarakati@gmail.com</a>
+        <span style="color:rgba(255,255,255,0.25);font-size:13px;margin-top:8px">Open 24 Hours</span>
+        <span style="color:rgba(255,255,255,0.25);font-size:13px">WhatsApp Always Available</span>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copyright">© 2025 Oasis Gadgets | Marvel Telecommunications Zimbabwe. All rights reserved.</div>
+      <div class="footer-legal">
+        <span>Privacy Policy</span>
+        <span>Terms of Service</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── WA FLOAT ── -->
+<div class="wa-float">
+  <a href="https://wa.me/263000000000" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.539 4.065 1.481 5.782L.057 23.5l5.859-1.537A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.91 0-3.697-.513-5.232-1.403l-.374-.222-3.878 1.017 1.034-3.784-.243-.389A9.954 9.954 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Chat with Us
+  </a>
+</div>
+
+<!-- ── PRODUCT MODAL ── -->
+<div class="modal-overlay" id="productModal" onclick="handleModalOverlayClick(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-inner" id="modalInner"></div>
+  </div>
+</div>
+
+<!-- ── CART DRAWER ── -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-drawer-header">
+    <div class="cart-drawer-title">Your Cart</div>
+    <button class="cart-close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row"><span>Total</span><span id="cartTotalAmt">US$0</span></div>
+    <button class="btn-order-wa" onclick="orderViaWhatsApp()">
+      <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.539 4.065 1.481 5.782L.057 23.5l5.859-1.537A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.91 0-3.697-.513-5.232-1.403l-.374-.222-3.878 1.017 1.034-3.784-.243-.389A9.954 9.954 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Order via WhatsApp
+    </button>
+    <button class="btn-continue-shop" onclick="closeCart()">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- ── SEARCH OVERLAY ── -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-inner">
+    <div class="search-input-wrap">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="search-input-field" id="searchField" placeholder="Search phones and gadgets…" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Escape')closeSearch()">
+      <span class="search-close" onclick="closeSearch()">Press ESC to close</span>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script>
+const PRODUCTS = [
+  // iPhones
+  {id:1, name:'iPhone X – 256GB',      cat:'iPhones',      price:265, oldPrice:0,  stars:'★★★★★', reviews:112, img:'https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=400&q=80', desc:'Refurbished iPhone X 256GB. Clean condition. Fully tested. Network unlocked.', specs:[['Storage','256GB'],['Condition','Refurbished'],['Network','Unlocked'],['OS','iOS 16']]},
+  {id:2, name:'iPhone 11 – 128GB',     cat:'iPhones',      price:355, oldPrice:0,  stars:'★★★★★', reviews:98,  img:'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=400&q=80', desc:'Refurbished iPhone 11 128GB. Dual 12MP cameras. Clean all round.', specs:[['Storage','128GB'],['Condition','Refurbished'],['Camera','Dual 12MP'],['Network','Unlocked']]},
+  {id:3, name:'iPhone XR – 128GB',     cat:'iPhones',      price:285, oldPrice:0,  stars:'★★★★★', reviews:77,  img:'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80', desc:'Refurbished iPhone XR 128GB. Liquid Retina display. Unlocked network.', specs:[['Storage','128GB'],['Condition','Refurbished'],['Display','Liquid Retina'],['Network','Unlocked']]},
+  // Samsung
+  {id:10, name:'Samsung F14 – 128GB',  cat:'Samsung',      price:135, oldPrice:0,  stars:'★★★★☆', reviews:64,  img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=400&q=80', desc:'Brand new Samsung Galaxy F14. 128GB storage. Long battery life.', specs:[['Storage','128GB'],['Condition','Brand New'],['Battery','6000mAh'],['RAM','4GB']]},
+  {id:11, name:'Samsung A15 – 128GB',  cat:'Samsung',      price:115, oldPrice:0,  stars:'★★★★☆', reviews:88,  img:'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=80', desc:'Brand new Samsung Galaxy A15. 128GB. Crisp AMOLED display.', specs:[['Storage','128GB'],['Condition','Brand New'],['Display','AMOLED'],['RAM','4GB']]},
+  {id:12, name:'Samsung M14 – 128GB',  cat:'Samsung',      price:140, oldPrice:0,  stars:'★★★★☆', reviews:55,  img:'https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&q=80', desc:'Brand new Samsung Galaxy M14. 128GB. Massive 6000mAh battery.', specs:[['Storage','128GB'],['Condition','Brand New'],['Battery','6000mAh'],['RAM','4GB']]},
+  {id:13, name:'Samsung M34 – 128GB',  cat:'Samsung',      price:179, oldPrice:0,  stars:'★★★★★', reviews:43,  img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80', desc:'Brand new Samsung Galaxy M34. 128GB. Super AMOLED. 6000mAh.', specs:[['Storage','128GB'],['Condition','Brand New'],['Display','Super AMOLED'],['RAM','6GB']]},
+  {id:14, name:'Samsung M04 – 128GB',  cat:'Samsung',      price:95,  oldPrice:0,  stars:'★★★★☆', reviews:32,  img:'https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&q=80', desc:'Brand new Samsung Galaxy M04. Budget-friendly with reliable performance.', specs:[['Storage','128GB'],['Condition','Brand New'],['Battery','5000mAh'],['RAM','3GB']]},
+  // Huawei
+  {id:20, name:'Huawei Refurbished – Wholesale', cat:'Huawei', price:1, oldPrice:0, stars:'★★★★☆', reviews:134, img:'https://images.unsplash.com/photo-1567581935884-3349723552ca?w=400&q=80', desc:'Wholesale-priced Huawei refurbished phones and memory cards. Buy in bulk for the best price. Various models available.', specs:[['Type','Wholesale'],['Condition','Refurbished'],['Min Order','1 unit'],['Price','From $1']]},
+  // Itel
+  {id:30, name:'Itel A70 – 128GB',     cat:'Itel',         price:90,  oldPrice:0,  stars:'★★★★☆', reviews:67,  img:'https://images.unsplash.com/photo-1512054502232-10a0a035d672?w=400&q=80', desc:'Brand new Itel A70. 128GB storage. Great entry-level smartphone.', specs:[['Storage','128GB'],['Condition','Brand New'],['Battery','5000mAh'],['RAM','3GB']]},
+  {id:31, name:'Itel A04 – 32GB',      cat:'Itel',         price:60,  oldPrice:0,  stars:'★★★★☆', reviews:44,  img:'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=400&q=80', desc:'Brand new Itel A04 (box without charger). 32GB. Budget friendly.', specs:[['Storage','32GB'],['Condition','Brand New'],['Note','Box without charger'],['Battery','4000mAh']]},
+  {id:32, name:'Itel A18',              cat:'Itel',         price:55,  oldPrice:0,  stars:'★★★☆☆', reviews:29,  img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80', desc:'Brand new Itel A18. Reliable entry-level phone at an affordable price.', specs:[['Condition','Brand New'],['Camera','720p'],['RAM','2GB'],['Battery','4000mAh']]},
+  {id:33, name:'Itel S23 – 8GB RAM',   cat:'Itel',         price:88,  oldPrice:0,  stars:'★★★★☆', reviews:51,  img:'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=400&q=80', desc:'Brand new Itel S23. 8GB RAM. Smooth performance for everyday use.', specs:[['RAM','8GB'],['Condition','Brand New'],['Battery','5000mAh'],['Camera','50MP']]},
+  {id:34, name:'Itel S23 – 16GB RAM',  cat:'Itel',         price:95,  oldPrice:0,  stars:'★★★★★', reviews:38,  img:'https://images.unsplash.com/photo-1556656793-08538906a9f8?w=400&q=80', desc:'Brand new Itel S23. 16GB RAM. Top-spec Itel for demanding users.', specs:[['RAM','16GB'],['Condition','Brand New'],['Battery','5000mAh'],['Camera','50MP']]},
+  {id:35, name:'Itel S24 – 130GB',     cat:'Itel',         price:130, oldPrice:0,  stars:'★★★★★', reviews:22,  img:'https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=400&q=80', desc:'Brand new Itel S24. 130GB storage. Latest model with impressive specs for the price.', specs:[['Storage','130GB'],['Condition','Brand New'],['Battery','5000mAh'],['Camera','64MP']]},
+  // Memory Cards
+  {id:40, name:'Memory Card – 2GB',    cat:'Memory Cards', price:2,   oldPrice:0,  stars:'★★★★☆', reviews:201, img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80', desc:'2GB micro SD memory card. Wholesale priced. Compatible with all devices.', specs:[['Capacity','2GB'],['Type','MicroSD'],['Wholesale','Yes'],['Condition','New']]},
+  {id:41, name:'Memory Card – 4GB',    cat:'Memory Cards', price:2.5, oldPrice:0,  stars:'★★★★☆', reviews:167, img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80', desc:'4GB micro SD memory card. Wholesale priced. Fast read/write speeds.', specs:[['Capacity','4GB'],['Type','MicroSD'],['Wholesale','Yes'],['Condition','New']]},
+  {id:42, name:'Memory Card – 8GB',    cat:'Memory Cards', price:3,   oldPrice:0,  stars:'★★★★☆', reviews:145, img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80', desc:'8GB micro SD memory card. Great for photos, music and apps.', specs:[['Capacity','8GB'],['Type','MicroSD'],['Wholesale','Yes'],['Condition','New']]},
+  {id:43, name:'Memory Card – 16GB',   cat:'Memory Cards', price:3.5, oldPrice:0,  stars:'★★★★★', reviews:122, img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80', desc:'16GB micro SD memory card. Ideal for HD video and large apps.', specs:[['Capacity','16GB'],['Type','MicroSD'],['Wholesale','Yes'],['Condition','New']]},
+  {id:44, name:'Memory Card – 32GB',   cat:'Memory Cards', price:4,   oldPrice:0,  stars:'★★★★★', reviews:98,  img:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&q=80', desc:'32GB micro SD memory card. Plenty of space for everything you need.', specs:[['Capacity','32GB'],['Type','MicroSD'],['Wholesale','Yes'],['Condition','New']]},
+];
+
+let cart = [];
+
+function showPage(page, e) {
+  if(e) e.preventDefault();
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const el = document.getElementById('page-'+page);
+  if(el) el.classList.add('active');
+  const navEl = document.getElementById('nav-'+page);
+  if(navEl) navEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page==='shop') renderShop('all');
+  if(page==='home') renderHome('all');
+}
+
+function filterShopAndGo(cat) {
+  showPage('shop');
+  setTimeout(()=>{
+    document.querySelectorAll('#shopPills .cat-pill').forEach(p=>p.classList.remove('active'));
+    renderShop(cat);
+  },100);
+}
+
+function renderCard(p) {
+  const badge = p.oldPrice ? `<div class="product-card-badge">Save US$${p.oldPrice - p.price}</div>` : '';
+  const old = p.oldPrice ? `<div class="product-card-old">US$${p.oldPrice}</div>` : '';
+  const priceDisplay = p.price < 10 ? `US$${p.price.toFixed(2)}` : `US$${Math.floor(p.price).toLocaleString()}`;
+  return `
+    <div class="product-card" onclick="openProductById(${p.id})">
+      <div class="product-card-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80'">
+        ${badge}
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">${p.cat}</div>
+        <div class="product-card-name">${p.name}</div>
+        <div class="product-card-stars">${p.stars} <span>(${p.reviews})</span></div>
+        <div class="product-card-pricing">
+          <div class="product-card-price">${priceDisplay}</div>
+          ${old}
+        </div>
+        <div class="product-card-actions">
+          <button class="btn-add-cart" onclick="event.stopPropagation();addToCart(${p.id})">Add to Cart</button>
+          <button class="btn-wa-quick" onclick="event.stopPropagation();openWA('I would like to order: ${p.name} at ${priceDisplay}. Please confirm availability.')" title="Order via WhatsApp">
+            <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.539 4.065 1.481 5.782L.057 23.5l5.859-1.537A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.91 0-3.697-.513-5.232-1.403l-.374-.222-3.878 1.017 1.034-3.784-.243-.389A9.954 9.954 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderHome(cat) {
+  const products = cat==='all' ? PRODUCTS.slice(0,8) : PRODUCTS.filter(p=>p.cat===cat).slice(0,8);
+  const el = document.getElementById('homeProductGrid');
+  if(el) el.innerHTML = products.map(renderCard).join('');
+}
+
+function renderShop(cat) {
+  const products = cat==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===cat);
+  const el = document.getElementById('shopProductGrid');
+  if(el) el.innerHTML = products.map(renderCard).join('');
+}
+
+function filterHome(cat, btn) {
+  document.querySelectorAll('#homePills .cat-pill').forEach(p=>p.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderHome(cat);
+}
+
+function filterShop(cat, btn) {
+  if(btn) {
+    document.querySelectorAll('#shopPills .cat-pill').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  renderShop(cat);
+}
+
+function openProductById(id) {
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(p) openProductModal(p);
+}
+
+function openProductModal(p) {
+  const priceDisplay = p.price < 10 ? `US$${p.price.toFixed(2)}` : `US$${Math.floor(p.price).toLocaleString()}`;
+  const specsHTML = p.specs ? p.specs.map(s=>`<div class="modal-spec-item"><div class="modal-spec-label">${s[0]}</div><div class="modal-spec-value">${s[1]}</div></div>`).join('') : '';
+  document.getElementById('modalInner').innerHTML = `
+    <div class="modal-img-side">
+      <img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80'">
+    </div>
+    <div class="modal-content-side">
+      <div class="modal-cat">${p.cat}</div>
+      <h2 class="modal-name">${p.name}</h2>
+      <div class="modal-stars">${p.stars}</div>
+      <div class="modal-reviews-count">${p.reviews} customer reviews</div>
+      <div class="modal-price-row">
+        <div class="modal-price"><sup>US$</sup>${p.price < 10 ? p.price.toFixed(2) : Math.floor(p.price).toLocaleString()}</div>
+      </div>
+      <div class="modal-desc">${p.desc}</div>
+      <div class="modal-specs-grid">${specsHTML}</div>
+      <div class="modal-actions">
+        <button class="btn-modal-cart" onclick="addToCart(${p.id});closeModal()">Add to Cart</button>
+        <button class="btn-modal-wa" onclick="openWA('I would like to order: ${p.name} at ${priceDisplay}. Please confirm availability.')">
+          <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.096.539 4.065 1.481 5.782L.057 23.5l5.859-1.537A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.91 0-3.697-.513-5.232-1.403l-.374-.222-3.878 1.017 1.034-3.784-.243-.389A9.954 9.954 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Order via WhatsApp
+        </button>
+      </div>
+    </div>`;
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal() {
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function handleModalOverlayClick(e) {
+  if(e.target===document.getElementById('productModal')) closeModal();
+}
+
+function addToCart(id) {
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  const ex = cart.find(c=>c.id===id);
+  if(ex) ex.qty++; else cart.push({...p,qty:1});
+  updateCartBadge();
+  showToast('Added to cart: '+p.name);
+}
+
+function updateCartBadge() {
+  document.getElementById('cartBadge').textContent = cart.reduce((s,c)=>s+c.qty,0);
+}
+
+function openCart() {
+  renderCartDrawer();
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function renderCartDrawer() {
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+  if(!cart.length) {
+    body.innerHTML=`<div class="cart-empty"><svg viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-width="1.5"/></svg><div style="font-size:16px;font-weight:700;margin-bottom:8px;color:var(--gray-600)">Your cart is empty</div><div style="font-size:14px">Browse our phones and gadgets!</div></div>`;
+    footer.style.display='none';
+    return;
+  }
+  body.innerHTML=cart.map(item=>{
+    const priceEach = item.price < 10 ? item.price : Math.floor(item.price);
+    const total = (priceEach * item.qty).toFixed(2);
+    return `<div class="cart-item">
+      <div class="cart-item-img"><img src="${item.img}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80'"></div>
+      <div style="flex:1">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">US$${total}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+          <button class="remove-btn" onclick="removeItem(${item.id})">Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const total=cart.reduce((s,c)=>s+(c.price < 10 ? c.price : Math.floor(c.price))*c.qty,0);
+  document.getElementById('cartTotalAmt').textContent='US$'+total.toFixed(2);
+  footer.style.display='block';
+}
+
+function changeQty(id,delta) {
+  const item=cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty+=delta;
+  if(item.qty<=0) cart=cart.filter(c=>c.id!==id);
+  updateCartBadge();
+  renderCartDrawer();
+}
+
+function removeItem(id) {
+  cart=cart.filter(c=>c.id!==id);
+  updateCartBadge();
+  renderCartDrawer();
+}
+
+function orderViaWhatsApp() {
+  if(!cart.length) return;
+  const total=cart.reduce((s,c)=>s+(c.price < 10 ? c.price : Math.floor(c.price))*c.qty,0);
+  let msg='Hello Oasis Gadgets! I would like to place an order:\n\n';
+  cart.forEach(i=>{
+    const p = i.price < 10 ? i.price : Math.floor(i.price);
+    msg+=`• ${i.name} x${i.qty} — US$${(p*i.qty).toFixed(2)}\n`;
+  });
+  msg+=`\n*Total: US$${total.toFixed(2)}*\n\nPlease confirm availability and payment details.`;
+  openWA(msg);
+}
+
+function openSearch() {
+  document.getElementById('searchOverlay').classList.add('open');
+  document.getElementById('searchField').focus();
+  document.body.style.overflow='hidden';
+  handleSearch('');
+}
+
+function closeSearch() {
+  document.getElementById('searchOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function handleSearch(q) {
+  const res=document.getElementById('searchResults');
+  const query=q.trim().toLowerCase();
+  if(!query) {
+    res.innerHTML='<div class="search-no-results" style="grid-column:1/-1">Start typing to search phones and gadgets…</div>';
+    return;
+  }
+  const results=PRODUCTS.filter(p=>p.name.toLowerCase().includes(query)||p.cat.toLowerCase().includes(query)||p.desc.toLowerCase().includes(query)).slice(0,9);
+  if(!results.length) {
+    res.innerHTML=`<div class="search-no-results" style="grid-column:1/-1">No results for "<strong>${q}</strong>"</div>`;
+    return;
+  }
+  res.innerHTML=results.map(p=>{
+    const pr = p.price < 10 ? `US$${p.price.toFixed(2)}` : `US$${Math.floor(p.price)}`;
+    return `<div class="search-result-item" onclick="closeSearch();openProductById(${p.id})">
+      <div class="search-result-img"><img src="${p.img}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=80'"></div>
+      <div>
+        <div class="search-result-name">${p.name}</div>
+        <div class="search-result-cat">${p.cat}</div>
+        <div class="search-result-price">${pr}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSearch();closeModal();}});
+
+function toggleFaq(el) {
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+function sendContactForm() {
+  const name=document.getElementById('ct-name').value.trim();
+  const message=document.getElementById('ct-message').value.trim();
+  if(!name||!message){showToast('Please fill in your name and message');return;}
+  const subject=document.getElementById('ct-subject').value.trim()||'Message from '+name;
+  const phone=document.getElementById('ct-phone').value.trim();
+  openWA(`Hello Oasis Gadgets!\n\nName: ${name}\nPhone: ${phone||'N/A'}\nSubject: ${subject}\n\n${message}`);
+}
+
+function openWA(msg) {
+  window.open('https://wa.me/263000000000?text='+encodeURIComponent(msg),'_blank');
+}
+
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+function openMobileMenu() {
+  document.getElementById('mobileMenu').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>20);
+});
+
+renderHome('all');
+renderShop('all');
+</script>
+</body>
+</html>
